@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>정보통 - 크크 - 우리 동네 장소 공유</title>
+    <link>https://youto.edgeone.dev/</link>
+    <description>승인된 전국 지역 업체 및 장소 목록</description>
+    <item>
+      <title>안산빵집 (안산시 상록구 맛집·카페)</title>
+      <link>https://youto.edgeone.dev/place/45025b98-62b5-40de-9622-027cd9a23ace/</link>
+      <guid>https://youto.edgeone.dev/place/45025b98-62b5-40de-9622-027cd9a23ace/</guid>
+      <description>빵</description>
+    </item>
+  </channel>
+</rss>
