@@ -1,15 +1,30 @@
 import json
 import os
-import urllib.request
 import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
 SITE_NAME = "정보통 - 크크"
 SITE_URL = "https://youto.edgeone.dev"
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://gjidxipjnrfxowksmech.supabase.co").rstrip("/")
-SUPABASE_ANON_KEY = os.environ.get("SUPABASE_ANON_KEY", "sb_publishable_hZtRkSdGBdz22qbInz3S3g_twbNizqZ")
+DEFAULT_SUPABASE_URL = "https://gjidxipjnrfxowksmech.supabase.co"
+DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_hZtRkSdGBdz22qbInz3S3g_twbNizqZ"
+
+
+def normalize_supabase_url(raw_url: str | None) -> str:
+    cleaned = (raw_url or "").strip().rstrip("/")
+    if not cleaned:
+        cleaned = DEFAULT_SUPABASE_URL
+    if not cleaned.startswith(("http://", "https://")):
+        cleaned = f"https://{cleaned}"
+    return cleaned.rstrip("/")
+
+
+SUPABASE_URL = normalize_supabase_url(os.environ.get("SUPABASE_URL"))
+SUPABASE_ANON_KEY = (
+    os.environ.get("SUPABASE_ANON_KEY") or DEFAULT_SUPABASE_ANON_KEY
+).strip()
 
 
 def fetch_published_places():
